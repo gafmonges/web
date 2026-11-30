@@ -49,29 +49,17 @@
             height: 72px;
             display: flex; align-items: center; justify-content: space-between;
         }
-
-        /* ✅ LOGO: firma compacta, sin caja blanca */
         .logo {
-            display: inline-flex;
-            align-items: center;
-            text-decoration: none;
-            padding: 0;
-            background: transparent;
-            border: none;
-            line-height: 1;
+            display: inline-flex; align-items: center;
+            text-decoration: none; padding: 0;
+            background: transparent; border: none; line-height: 1;
         }
-        .logo img {
-            height: 32px;
-            width: auto;
-            display: block;
-            background: transparent;
-        }
+        .logo img { height: 32px; width: auto; display: block; background: transparent; }
 
         nav { display: flex; gap: 36px; align-items: center; }
         nav a {
             text-decoration: none; color: var(--text);
-            font-size: 14px; font-weight: 500;
-            transition: color .2s;
+            font-size: 14px; font-weight: 500; transition: color .2s;
         }
         nav a:hover { color: var(--accent); }
 
@@ -81,23 +69,14 @@
             text-decoration: none; transition: all .2s;
             border: none; cursor: pointer; font-family: inherit;
         }
-        .btn-primary {
-            background-color: var(--accent); color: white;
-        }
+        .btn-primary { background-color: var(--accent); color: white; }
         .btn-primary:hover {
             background-color: var(--accent-hover);
             transform: translateY(-1px);
             box-shadow: 0 8px 20px rgba(194,65,12,0.25);
         }
-        .btn-ghost {
-            background: transparent; color: var(--text);
-            border: 1px solid var(--border);
-        }
-        .btn-ghost:hover {
-            border-color: var(--text);
-            background: var(--text);
-            color: white;
-        }
+        .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+        .btn-ghost:hover { border-color: var(--text); background: var(--text); color: white; }
 
         .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 8px; }
         .hamburger span { width: 24px; height: 2px; background: var(--text); transition: all .3s; }
@@ -114,196 +93,122 @@
         .mobile-menu a { text-decoration: none; color: var(--text); font-weight: 500; font-size: 16px; }
 
         /* ===== HERO ===== */
-        .hero {
-            padding: 80px 0 60px;
-            position: relative;
-            overflow: hidden;
-        }
+        .hero { padding: 80px 0 60px; position: relative; overflow: hidden; }
         .hero-grid {
-            display: grid;
-            grid-template-columns: 1.1fr 1fr;
-            gap: 64px;
-            align-items: center;
+            display: grid; grid-template-columns: 1.1fr 1fr;
+            gap: 64px; align-items: center;
         }
         .hero-tag {
             display: inline-flex; align-items: center; gap: 8px;
-            font-size: 13px; font-weight: 600;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 24px;
+            font-size: 13px; font-weight: 600; color: var(--accent);
+            text-transform: uppercase; letter-spacing: 2px; margin-bottom: 24px;
         }
-        .hero-tag::before {
-            content: ''; width: 32px; height: 1px; background: var(--accent);
-        }
+        .hero-tag::before { content: ''; width: 32px; height: 1px; background: var(--accent); }
         .hero h1 {
-            font-family: var(--font-serif);
-            font-size: 64px;
-            font-weight: 900;
-            line-height: 1.05;
-            letter-spacing: -1.5px;
-            margin-bottom: 24px;
+            font-family: var(--font-serif); font-size: 64px; font-weight: 900;
+            line-height: 1.05; letter-spacing: -1.5px; margin-bottom: 24px;
         }
-        .hero h1 em {
-            font-style: italic;
-            color: var(--accent);
-        }
-        .hero-sub {
-            font-size: 18px;
-            color: var(--text-soft);
-            line-height: 1.7;
-            margin-bottom: 36px;
-            max-width: 520px;
-        }
+        .hero h1 em { font-style: italic; color: var(--accent); }
+        .hero-sub { font-size: 18px; color: var(--text-soft); line-height: 1.7; margin-bottom: 36px; max-width: 520px; }
         .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
         .hero-ctas .btn { padding: 16px 28px; font-size: 15px; }
 
+        /* ===== HERO VISUAL (BENTO ASIMÉTRICO) ===== */
         .hero-visual {
-            position: relative;
-            aspect-ratio: 4/5;
-            border-radius: 4px;
-            overflow: hidden;
-            background: var(--text);
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            grid-template-rows: 1fr 1fr 0.7fr;
+            grid-template-areas:
+                "lead img2"
+                "lead img3"
+                "img4 img4";
+            gap: 16px;
+            aspect-ratio: 4 / 5;
+            background: transparent;
         }
         .hero-visual img {
             width: 100%; height: 100%;
             object-fit: cover;
-            filter: grayscale(20%) contrast(1.05);
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(15,23,42,0.12);
+            transition: transform .3s ease, box-shadow .3s ease;
         }
-        .hero-visual::after {
-            content: '';
-            position: absolute; inset: 0;
-            background: linear-gradient(180deg, transparent 50%, rgba(15,23,42,0.4) 100%);
+        .hero-visual img:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 34px rgba(15,23,42,0.18);
         }
+        .hero-visual img:nth-child(1) { grid-area: lead; }
+        .hero-visual img:nth-child(2) { grid-area: img2; }
+        .hero-visual img:nth-child(3) { grid-area: img3; }
+        .hero-visual img:nth-child(4) { grid-area: img4; }
+        .hero-visual img.lead { object-position: center 30%; box-shadow: 0 16px 40px rgba(15,23,42,0.22); }
+        .hero-visual::after { display: none; }
 
-        .metrics-bar {
-            margin-top: 80px;
-            padding: 32px 0;
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 32px;
-        }
+        .metrics-bar { margin-top: 80px; padding: 32px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
         .metric { text-align: left; }
-        .metric-num {
-            font-family: var(--font-serif);
-            font-size: 40px;
-            font-weight: 900;
-            color: var(--text);
-            line-height: 1;
-            margin-bottom: 8px;
-        }
+        .metric-num { font-family: var(--font-serif); font-size: 40px; font-weight: 900; color: var(--text); line-height: 1; margin-bottom: 8px; }
         .metric-num span { color: var(--accent); }
-        .metric-label {
-            font-size: 13px;
-            color: var(--text-soft);
-            text-transform: uppercase;
-            letter-spacing: 1px;
+        .metric-label { font-size: 13px; color: var(--text-soft); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* ===== CLIENTES (MARQUEE) ===== */
+        .clients { padding: 80px 0; background: var(--bg-alt); border-bottom: 1px solid var(--border); overflow: hidden; }
+        .clients-header { text-align: center; margin-bottom: 48px; }
+        .marquee-wrapper {
+            position: relative; width: 100%; overflow: hidden;
+            mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+        }
+        .marquee-track { display: flex; gap: 32px; width: max-content; animation: marquee 45s linear infinite; }
+        .marquee-track:hover { animation-play-state: paused; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .marquee-item {
+            flex-shrink: 0; font-size: 16px; font-weight: 700; color: var(--text-soft);
+            text-transform: uppercase; letter-spacing: 1.5px; padding: 20px 36px;
+            border: 1px solid var(--border); border-radius: 8px; background: var(--bg);
+            transition: all 0.3s ease; white-space: nowrap; display: flex; align-items: center;
+            justify-content: center; min-width: 200px;
+        }
+        .marquee-item:hover {
+            color: var(--accent); border-color: var(--accent); background: #ffffff;
+            transform: translateY(-3px); box-shadow: 0 8px 24px rgba(194,65,12,0.1);
         }
 
         /* ===== SECTIONS ===== */
         section { padding: 100px 0; }
         .section-label {
-            display: inline-flex; align-items: center; gap: 12px;
-            font-size: 12px; font-weight: 600;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 2.5px;
-            margin-bottom: 20px;
+            display: inline-flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600;
+            color: var(--accent); text-transform: uppercase; letter-spacing: 2.5px; margin-bottom: 20px;
         }
-        .section-label::before {
-            content: ''; width: 24px; height: 1px; background: var(--accent);
-        }
+        .section-label::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
         .section-title {
-            font-family: var(--font-serif);
-            font-size: 44px;
-            font-weight: 700;
-            line-height: 1.15;
-            letter-spacing: -0.5px;
-            margin-bottom: 20px;
-            max-width: 700px;
+            font-family: var(--font-serif); font-size: 44px; font-weight: 700; line-height: 1.15;
+            letter-spacing: -0.5px; margin-bottom: 20px; max-width: 700px;
         }
-        .section-desc {
-            font-size: 17px;
-            color: var(--text-soft);
-            max-width: 600px;
-            line-height: 1.7;
-        }
+        .section-desc { font-size: 17px; color: var(--text-soft); max-width: 600px; line-height: 1.7; }
 
         /* ===== METODOLOGÍA ===== */
         .method { background: var(--bg-alt); }
-        .method-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 48px;
-            margin-top: 64px;
-        }
-        .method-card {
-            padding: 40px 32px;
-            border-top: 2px solid var(--text);
-            transition: transform .3s;
-        }
+        .method-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 64px; }
+        .method-card { padding: 40px 32px; border-top: 2px solid var(--text); transition: transform .3s; }
         .method-card:hover { transform: translateY(-4px); }
-        .method-num {
-            font-family: var(--font-serif);
-            font-size: 14px;
-            color: var(--accent);
-            font-weight: 700;
-            margin-bottom: 24px;
-        }
         .method-card h3 {
             font-size: 22px;
             font-weight: 700;
+            margin-top: 8px;
             margin-bottom: 16px;
             line-height: 1.3;
         }
-        .method-card p {
-            color: var(--text-soft);
-            font-size: 15px;
-            line-height: 1.7;
-        }
+        .method-card p { color: var(--text-soft); font-size: 15px; line-height: 1.7; }
 
         /* ===== SERVICIOS ===== */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2px;
-            background: var(--border);
-            margin-top: 64px;
-            border: 1px solid var(--border);
-        }
-        .service {
-            background: var(--bg);
-            padding: 48px 40px;
-            transition: background .3s;
-        }
+        .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; background: var(--border); margin-top: 64px; border: 1px solid var(--border); }
+        .service { background: var(--bg); padding: 48px 40px; transition: background .3s; }
         .service:hover { background: var(--bg-alt); }
-        .service-num {
-            font-size: 12px; color: var(--text-light);
-            font-weight: 600; letter-spacing: 2px;
-            margin-bottom: 20px;
-        }
-        .service h3 {
-            font-size: 24px;
-            font-weight: 700;
-            margin-bottom: 16px;
-            line-height: 1.3;
-        }
-        .service p {
-            color: var(--text-soft);
-            font-size: 15px;
-            line-height: 1.7;
-            margin-bottom: 24px;
-        }
-        .service-link {
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 14px;
-        }
+        .service-num { font-size: 12px; color: var(--text-light); font-weight: 600; letter-spacing: 2px; margin-bottom: 20px; }
+        .service h3 { font-size: 24px; font-weight: 700; margin-bottom: 16px; line-height: 1.3; }
+        .service p { color: var(--text-soft); font-size: 15px; line-height: 1.7; margin-bottom: 24px; }
+        .service-link { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
         .service-link:hover { text-decoration: underline; }
 
         /* ===== CASOS DE ÉXITO ===== */
@@ -312,375 +217,88 @@
         .cases .section-label::before { background: var(--accent); }
         .cases .section-title { color: white; }
         .cases .section-desc { color: #94a3b8; }
-        .cases-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 32px;
-            margin-top: 64px;
-        }
-        .case-card {
-            padding: 40px 32px;
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 4px;
-            transition: border-color .3s;
-        }
+        .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 64px; }
+        .case-card { padding: 40px 32px; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; transition: border-color .3s; }
         .case-card:hover { border-color: var(--accent); }
-        .case-quote {
-            font-family: var(--font-serif);
-            font-size: 18px;
-            line-height: 1.6;
-            margin-bottom: 24px;
-            color: #e2e8f0;
-        }
-        .case-quote::before {
-            content: '"';
-            font-size: 48px;
-            color: var(--accent);
-            line-height: 0;
-            display: block;
-            margin-bottom: 16px;
-        }
-        .case-author {
-            font-size: 14px;
-            font-weight: 600;
-            color: white;
-        }
-        .case-role {
-            font-size: 13px;
-            color: #64748b;
-            margin-top: 4px;
-        }
-        .case-result {
-            margin-top: 24px;
-            padding-top: 24px;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            font-size: 13px;
-            color: var(--accent);
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
+        .case-quote { font-family: var(--font-serif); font-size: 18px; line-height: 1.6; margin-bottom: 24px; color: #e2e8f0; }
+        .case-quote::before { content: '"'; font-size: 48px; color: var(--accent); line-height: 0; display: block; margin-bottom: 16px; }
+        .case-author { font-size: 14px; font-weight: 600; color: white; }
+        .case-role { font-size: 13px; color: #64748b; margin-top: 4px; }
+        .case-result { margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; color: var(--accent); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
 
         /* ===== MASTER EN VENTAS ===== */
-        .master {
-            background: var(--bg-alt);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-        .master-grid {
-            display: grid;
-            grid-template-columns: 1.3fr 1fr;
-            gap: 80px;
-            align-items: center;
-        }
-        .master h2 {
-            font-family: var(--font-serif);
-            font-size: 48px;
-            font-weight: 900;
-            line-height: 1.1;
-            margin-bottom: 24px;
-        }
+        .master { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .master-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 80px; align-items: center; }
+        .master h2 { font-family: var(--font-serif); font-size: 48px; font-weight: 900; line-height: 1.1; margin-bottom: 24px; }
         .master h2 em { color: var(--accent); font-style: italic; }
-        .master-desc {
-            font-size: 17px;
-            color: var(--text-soft);
-            line-height: 1.7;
-            margin-bottom: 32px;
-        }
-        .master-list {
-            list-style: none;
-            margin-bottom: 40px;
-        }
-        .master-list li {
-            padding: 14px 0 14px 32px;
-            position: relative;
-            font-size: 15px;
-            color: var(--text);
-            border-bottom: 1px solid var(--border);
-        }
-        .master-list li::before {
-            content: '→';
-            position: absolute; left: 0;
-            color: var(--accent);
-            font-weight: 700;
-        }
-        .master-meta {
-            display: flex; gap: 40px;
-            padding: 24px 0;
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            margin-bottom: 32px;
-        }
+        .master-desc { font-size: 17px; color: var(--text-soft); line-height: 1.7; margin-bottom: 32px; }
+        .master-list { list-style: none; margin-bottom: 40px; }
+        .master-list li { padding: 14px 0 14px 32px; position: relative; font-size: 15px; color: var(--text); border-bottom: 1px solid var(--border); }
+        .master-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+        .master-meta { display: flex; gap: 40px; padding: 24px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 32px; }
         .master-meta div { font-size: 14px; }
-        .master-meta strong {
-            display: block;
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
+        .master-meta strong { display: block; font-size: 18px; font-weight: 700; margin-bottom: 4px; }
         .master-meta span { color: var(--text-soft); }
-
-        .master-card {
-            background: var(--text);
-            color: white;
-            padding: 48px 40px;
-            border-radius: 4px;
-            position: relative;
-        }
-        .master-card::before {
-            content: 'INVERSIÓN';
-            position: absolute; top: 24px; right: 24px;
-            font-size: 11px; letter-spacing: 2px;
-            color: var(--accent);
-            font-weight: 700;
-        }
-        .master-card .label {
-            font-size: 13px;
-            color: #94a3b8;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 16px;
-        }
-        .price-old {
-            font-size: 24px;
-            text-decoration: line-through;
-            color: #64748b;
-            margin-bottom: 4px;
-        }
-        .price-new {
-            font-family: var(--font-serif);
-            font-size: 56px;
-            font-weight: 900;
-            color: white;
-            line-height: 1;
-            margin-bottom: 8px;
-        }
+        .master-card { background: var(--text); color: white; padding: 48px 40px; border-radius: 4px; position: relative; }
+        .master-card::before { content: 'INVERSIÓN'; position: absolute; top: 24px; right: 24px; font-size: 11px; letter-spacing: 2px; color: var(--accent); font-weight: 700; }
+        .master-card .label { font-size: 13px; color: #94a3b8; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
+        .price-old { font-size: 24px; text-decoration: line-through; color: #64748b; margin-bottom: 4px; }
+        .price-new { font-family: var(--font-serif); font-size: 56px; font-weight: 900; color: white; line-height: 1; margin-bottom: 8px; }
         .price-new span { color: var(--accent); }
-        .price-note {
-            font-size: 13px;
-            color: #94a3b8;
-            margin-bottom: 32px;
-        }
-        .master-card .btn-primary {
-            width: 100%;
-            padding: 16px;
-            font-size: 15px;
-            text-align: center;
-        }
+        .price-note { font-size: 13px; color: #94a3b8; margin-bottom: 32px; }
+        .master-card .btn-primary { width: 100%; padding: 16px; font-size: 15px; text-align: center; }
 
         /* ===== SOBRE MÍ ===== */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 80px;
-            align-items: center;
-            margin-top: 64px;
-        }
-        .about-photo {
-            aspect-ratio: 4/5;
-            border-radius: 4px;
-            overflow: hidden;
-            background: var(--text);
-        }
-        .about-photo img {
-            width: 100%; height: 100%;
-            object-fit: cover;
-            filter: grayscale(15%);
-        }
-        .about-text h3 {
-            font-family: var(--font-serif);
-            font-size: 32px;
-            font-weight: 700;
-            line-height: 1.3;
-            margin-bottom: 24px;
-        }
-        .about-text p {
-            color: var(--text-soft);
-            font-size: 16px;
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
-
-        /* ✅ Firma eliminada. Solo queda el bloque de nombre + cargo */
-        .about-identity {
-            margin-top: 32px;
-            padding-top: 24px;
-            border-top: 1px solid var(--border);
-        }
-        .about-identity .name {
-            font-weight: 700;
-            font-size: 16px;
-            color: var(--text);
-            margin-bottom: 4px;
-        }
-        .about-identity .role {
-            font-size: 14px;
-            color: var(--text-soft);
-        }
+        .about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center; margin-top: 64px; }
+        .about-photo { aspect-ratio: 4/5; border-radius: 4px; overflow: hidden; background: var(--text); }
+        .about-photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(15%); }
+        .about-text h3 { font-family: var(--font-serif); font-size: 32px; font-weight: 700; line-height: 1.3; margin-bottom: 24px; }
+        .about-text p { color: var(--text-soft); font-size: 16px; line-height: 1.8; margin-bottom: 20px; }
+        .about-identity { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
+        .about-identity .name { font-weight: 700; font-size: 16px; color: var(--text); margin-bottom: 4px; }
+        .about-identity .role { font-size: 14px; color: var(--text-soft); }
 
         /* ===== CONTACTO ===== */
-        .contact {
-            background: var(--text);
-            color: white;
-        }
+        .contact { background: var(--text); color: white; }
         .contact .section-label { color: var(--accent); }
         .contact .section-label::before { background: var(--accent); }
         .contact .section-title { color: white; }
         .contact .section-desc { color: #94a3b8; }
-
-        .contact-wrap {
-            margin-top: 64px;
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 80px;
-            align-items: start;
-        }
-        .contact-info-block {
-            padding-right: 40px;
-            border-right: 1px solid rgba(255,255,255,0.1);
-        }
-        .contact-info-block h3 {
-            font-family: var(--font-serif);
-            font-size: 28px;
-            font-weight: 700;
-            margin-bottom: 16px;
-        }
-        .contact-info-block > p {
-            color: #94a3b8;
-            font-size: 15px;
-            line-height: 1.7;
-            margin-bottom: 40px;
-        }
-        .contact-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-        .contact-icon {
-            width: 40px; height: 40px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            display: flex; align-items: center; justify-content: center;
-            flex-shrink: 0;
-        }
+        .contact-wrap { margin-top: 64px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: start; }
+        .contact-info-block { padding-right: 40px; border-right: 1px solid rgba(255,255,255,0.1); }
+        .contact-info-block h3 { font-family: var(--font-serif); font-size: 28px; font-weight: 700; margin-bottom: 16px; }
+        .contact-info-block > p { color: #94a3b8; font-size: 15px; line-height: 1.7; margin-bottom: 40px; }
+        .contact-item { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
+        .contact-icon { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .contact-icon svg { width: 18px; height: 18px; fill: var(--accent); }
         .contact-item-text { flex: 1; }
-        .contact-item-label {
-            font-size: 12px;
-            color: #64748b;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 4px;
-        }
-        .contact-item-value {
-            font-size: 15px;
-            color: white;
-            font-weight: 500;
-        }
-        .contact-item-value a {
-            color: white;
-            text-decoration: none;
-            transition: color .2s;
-        }
+        .contact-item-label { font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 4px; }
+        .contact-item-value { font-size: 15px; color: white; font-weight: 500; }
+        .contact-item-value a { color: white; text-decoration: none; transition: color .2s; }
         .contact-item-value a:hover { color: var(--accent); }
-
-        .contact-social {
-            margin-top: 40px;
-            padding-top: 32px;
-            border-top: 1px solid rgba(255,255,255,0.1);
-        }
-        .contact-social-label {
-            font-size: 12px;
-            color: #64748b;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 16px;
-        }
+        .contact-social { margin-top: 40px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.1); }
+        .contact-social-label { font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; }
         .social-row { display: flex; gap: 12px; flex-wrap: wrap; }
-        .social-row a {
-            width: 40px; height: 40px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            display: flex; align-items: center; justify-content: center;
-            transition: all .2s;
-        }
-        .social-row a:hover {
-            background: var(--accent);
-            border-color: var(--accent);
-        }
+        .social-row a { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; transition: all .2s; }
+        .social-row a:hover { background: var(--accent); border-color: var(--accent); }
         .social-row svg { width: 16px; height: 16px; fill: white; }
-
-        .contact-form {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 4px;
-            padding: 48px;
-        }
+        .contact-form { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 48px; }
         .form-group { margin-bottom: 24px; }
-        .form-group label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 10px;
-            color: #e2e8f0;
-        }
-        .form-group input, .form-group textarea {
-            width: 100%;
-            padding: 14px 16px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 4px;
-            color: white;
-            font-family: inherit;
-            font-size: 15px;
-            transition: border-color .2s;
-        }
-        .form-group input::placeholder, .form-group textarea::placeholder {
-            color: #64748b;
-        }
-        .form-group input:focus, .form-group textarea:focus {
-            outline: none;
-            border-color: var(--accent);
-            background: rgba(255,255,255,0.08);
-        }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 10px; color: #e2e8f0; }
+        .form-group input, .form-group textarea { width: 100%; padding: 14px 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; color: white; font-family: inherit; font-size: 15px; transition: border-color .2s; }
+        .form-group input::placeholder, .form-group textarea::placeholder { color: #64748b; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); background: rgba(255,255,255,0.08); }
         .form-group textarea { resize: vertical; min-height: 120px; }
-        .contact-form .btn-primary {
-            width: 100%;
-            padding: 16px;
-            font-size: 15px;
-        }
+        .contact-form .btn-primary { width: 100%; padding: 16px; font-size: 15px; }
 
         /* ===== FOOTER ===== */
-        footer {
-            background: var(--text);
-            color: #64748b;
-            padding: 32px 0;
-            border-top: 1px solid rgba(255,255,255,0.05);
-        }
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 13px;
-        }
-        .footer-content a {
-            color: #94a3b8;
-            text-decoration: none;
-        }
+        footer { background: var(--text); color: #64748b; padding: 32px 0; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer-content { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+        .footer-content a { color: #94a3b8; text-decoration: none; }
         .footer-content a:hover { color: var(--accent); }
 
         /* ===== WHATSAPP FLOTANTE ===== */
-        .whatsapp-float {
-            position: fixed; bottom: 24px; right: 24px; z-index: 40;
-            width: 56px; height: 56px; border-radius: 50%;
-            background: #25d366;
-            display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 8px 24px rgba(37,211,102,0.4);
-            transition: transform .2s;
-        }
+        .whatsapp-float { position: fixed; bottom: 24px; right: 24px; z-index: 40; width: 56px; height: 56px; border-radius: 50%; background: #25d366; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(37,211,102,0.4); transition: transform .2s; }
         .whatsapp-float:hover { transform: scale(1.1); }
         .whatsapp-float svg { width: 28px; height: 28px; fill: white; }
 
@@ -697,6 +315,9 @@
             .services-grid { grid-template-columns: 1fr; }
             .metrics-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
             .contact-info-block { border-right: none; padding-right: 0; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 32px; }
+            .marquee-item { min-width: 160px; padding: 16px 24px; font-size: 14px; }
+            .hero-visual { gap: 12px; }
+            .hero-visual img { border-radius: 12px; }
         }
         @media (max-width: 768px) {
             nav, .header-content .btn { display: none; }
@@ -707,6 +328,9 @@
             .container { padding: 0 24px; }
             .contact-form { padding: 32px 24px; }
             .footer-content { flex-direction: column; gap: 12px; text-align: center; }
+            .clients { padding: 60px 0; }
+            .hero-visual { gap: 10px; aspect-ratio: 4 / 5; }
+            .hero-visual img { border-radius: 10px; }
         }
     </style>
 </head>
@@ -715,7 +339,6 @@
     <!-- ===== HEADER ===== -->
     <header>
         <div class="container header-content">
-            <!-- ✅ LOGO: ahora lleva a #sobre-mi -->
             <a href="#sobre-mi" class="logo">
                 <img src="firma-negra.png" alt="Hansell Rojas">
             </a>
@@ -752,30 +375,70 @@
                         <a href="#servicios" class="btn btn-ghost">Ver programas de entrenamiento</a>
                     </div>
                 </div>
+                <!-- COLLAGE BENTO: 1 foto protagonista (Hansell) + 3 de equipo -->
                 <div class="hero-visual">
-                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=1000&fit=crop" alt="Consultor liderando sesión empresarial">
+                    <img class="lead" src="collage de 4 fotos/1.jpg"
+                         alt="Hansell Rojas dirigiendo una capacitación de alto rendimiento"
+                         loading="eager">
+                    <img src="collage de 4 fotos/2.jpg" alt="Equipo comercial capacitado" loading="lazy">
+                    <img src="collage de 4 fotos/3.jpg" alt="Participantes recibiendo sus certificados" loading="lazy">
+                    <img src="collage de 4 fotos/4.jpg" alt="Grupo de líderes en formación" loading="lazy">
                 </div>
             </div>
 
             <div class="metrics-bar">
                 <div class="metrics-grid">
-                    <div class="metric">
-                        <div class="metric-num">+15<span>.</span></div>
-                        <div class="metric-label">Años de experiencia</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-num">+500<span>.</span></div>
-                        <div class="metric-label">Líderes capacitados</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-num">+100<span>.</span></div>
-                        <div class="metric-label">Empresas transformadas</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-num">+40<span>%</span></div>
-                        <div class="metric-label">Incremento promedio en ventas</div>
-                    </div>
+                    <div class="metric"><div class="metric-num">+15<span>.</span></div><div class="metric-label">Años de experiencia</div></div>
+                    <div class="metric"><div class="metric-num">+500<span>.</span></div><div class="metric-label">Líderes capacitados</div></div>
+                    <div class="metric"><div class="metric-num">+100<span>.</span></div><div class="metric-label">Empresas transformadas</div></div>
+                    <div class="metric"><div class="metric-num">+40<span>%</span></div><div class="metric-label">Incremento promedio en ventas</div></div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CLIENTES (MARQUEE) ===== -->
+    <section class="clients" id="clientes">
+        <div class="container">
+            <div class="clients-header">
+                <span class="section-label">Confían en nosotros</span>
+                <h2 class="section-title" style="margin: 0 auto;">Empresas que apuestan por nosotros</h2>
+            </div>
+        </div>
+        <div class="marquee-wrapper">
+            <div class="marquee-track">
+                <div class="marquee-item">Grupo Vierci</div>
+                <div class="marquee-item">Mango</div>
+                <div class="marquee-item">Jack & Jones</div>
+                <div class="marquee-item">Forever 21</div>
+                <div class="marquee-item">Women'secret</div>
+                <div class="marquee-item">Springfield</div>
+                <div class="marquee-item">Central Shop</div>
+                <div class="marquee-item">TSI Transportadora</div>
+                <div class="marquee-item">Viva Repuestos</div>
+                <div class="marquee-item">Billetera Mango</div>
+                <div class="marquee-item">NEO Diagnósticos</div>
+                <div class="marquee-item">Distribuidora Jema</div>
+                <div class="marquee-item">TyG Service</div>
+                <div class="marquee-item">Muebles Victoria</div>
+                <div class="marquee-item">DG Consultora</div>
+                <div class="marquee-item">SHOW S.A.</div>
+                <div class="marquee-item">Grupo Vierci</div>
+                <div class="marquee-item">Mango</div>
+                <div class="marquee-item">Jack & Jones</div>
+                <div class="marquee-item">Forever 21</div>
+                <div class="marquee-item">Women'secret</div>
+                <div class="marquee-item">Springfield</div>
+                <div class="marquee-item">Central Shop</div>
+                <div class="marquee-item">TSI Transportadora</div>
+                <div class="marquee-item">Viva Repuestos</div>
+                <div class="marquee-item">Billetera Mango</div>
+                <div class="marquee-item">NEO Diagnósticos</div>
+                <div class="marquee-item">Distribuidora Jema</div>
+                <div class="marquee-item">TyG Service</div>
+                <div class="marquee-item">Muebles Victoria</div>
+                <div class="marquee-item">DG Consultora</div>
+                <div class="marquee-item">SHOW S.A.</div>
             </div>
         </div>
     </section>
@@ -786,20 +449,16 @@
             <span class="section-label">Metodología</span>
             <h2 class="section-title">Tres pilares que sostienen cada programa y garantizan resultados reales.</h2>
             <p class="section-desc">No trabajo con teoría desconectada. Cada intervención combina ciencia del comportamiento, estrategia comercial y acompañamiento personalizado.</p>
-
             <div class="method-grid">
                 <div class="method-card reveal">
-                    <div class="method-num">01</div>
                     <h3>Liderazgo con impacto</h3>
                     <p>Coaching Ontológico y PNL para desarrollar líderes capaces de inspirar, comunicar visión y generar resultados sostenibles a través de sus equipos.</p>
                 </div>
                 <div class="method-card reveal">
-                    <div class="method-num">02</div>
                     <h3>Ventas con propósito</h3>
                     <p>Neurociencia aplicada a las ventas. Equipos comerciales que venden con pasión, ética y estrategia, superando objetivos de forma consistente.</p>
                 </div>
                 <div class="method-card reveal">
-                    <div class="method-num">03</div>
                     <h3>Experiencia del cliente</h3>
                     <p>Estrategias de CX que diferencian a tu organización en el mercado. Capacitación de equipos para entregar un servicio excepcional y memorable.</p>
                 </div>
@@ -813,7 +472,6 @@
             <span class="section-label">Servicios</span>
             <h2 class="section-title">Soluciones estratégicas para potenciar tu organización.</h2>
             <p class="section-desc">Programas diseñados a medida para cada etapa del crecimiento de tu empresa.</p>
-
             <div class="services-grid">
                 <div class="service reveal">
                     <div class="service-num">01 — LIDERAZGO</div>
@@ -849,7 +507,6 @@
             <span class="section-label">Casos de Éxito</span>
             <h2 class="section-title">Resultados que hablan por sí solos.</h2>
             <p class="section-desc">Organizaciones que transformaron su cultura comercial y de liderazgo.</p>
-
             <div class="cases-grid">
                 <div class="case-card reveal">
                     <p class="case-quote">El equipo comercial pasó de cumplir el 70% de la meta a superar el 120% en tres meses. El cambio fue cultural, no solo técnico.</p>
@@ -888,14 +545,8 @@
                         <li>Metodología vivencial con seguimiento práctico</li>
                     </ul>
                     <div class="master-meta">
-                        <div>
-                            <strong>7 horas</strong>
-                            <span>Reloj de formación</span>
-                        </div>
-                        <div>
-                            <strong>9 · 10 · 11 Oct</strong>
-                            <span>20:00 HS · Google Meet</span>
-                        </div>
+                        <div><strong>7 horas</strong><span>Reloj de formación</span></div>
+                        <div><strong>9 · 10 · 11 Oct</strong><span>20:00 HS · Google Meet</span></div>
                     </div>
                     <a href="#contacto" class="btn btn-primary">Solicitar malla curricular</a>
                 </div>
@@ -915,19 +566,14 @@
         <div class="container">
             <span class="section-label">Sobre Mí</span>
             <h2 class="section-title">Formo líderes capaces de inspirar y equipos que venden con propósito.</h2>
-
             <div class="about-grid">
-                <div class="about-photo reveal">
-                    <img src="img/hansell.jpg" alt="Hansell Rojas Rotela">
-                </div>
+                <div class="about-photo reveal"><img src="img/hansell.jpg" alt="Hansell Rojas Rotela"></div>
                 <div class="about-text">
                     <h3>Más de 15 años acompañando la transformación de líderes y equipos.</h3>
                     <p>Con experiencia en conferencias, talleres vivenciales y capacitaciones transformadoras, acompaño a líderes y equipos a romper límites, expandir su potencial y convertir la formación en resultados reales.</p>
                     <p>Mi enfoque está en el liderazgo y las ventas: dos motores que, cuando se trabajan con pasión y estrategia, convierten a cualquier organización en un referente. Integro herramientas de PNL y Coaching Ontológico, combinando técnicas que desbloquean creencias limitantes y generan cambios profundos.</p>
                     <p>Soy un apasionado del aprendizaje y la autogestión. Creo que el conocimiento sin acción es estéril, por eso cada programa que diseño busca provocar un cambio inmediato y sostenible.</p>
                     <p>Mi misión de vida es amar, comunicar e inspirar. Por eso destino parte de mi tiempo a actividades de servicio social voluntario, colaborando con organizaciones que trabajan con niños, jóvenes y comunidades en situación de vulnerabilidad.</p>
-
-                    <!-- ✅ Solo texto: nombre + cargo. Sin imagen de firma -->
                     <div class="about-identity">
                         <div class="name">Hansell Rojas Rotela</div>
                         <div class="role">Consultor & Entrenador Empresarial</div>
@@ -943,42 +589,22 @@
             <span class="section-label">Contacto</span>
             <h2 class="section-title">Agendá tu sesión de diagnóstico.</h2>
             <p class="section-desc">Una conversación de 30 minutos para entender tu contexto y proponer el camino más corto hacia los resultados que buscás.</p>
-
             <div class="contact-wrap">
                 <div class="contact-info-block">
                     <h3>Hablemos directamente.</h3>
                     <p>Completá el formulario o contactame por el canal que prefieras. Respondo personalmente cada mensaje.</p>
-
                     <div class="contact-item">
-                        <div class="contact-icon">
-                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                        </div>
-                        <div class="contact-item-text">
-                            <div class="contact-item-label">Email</div>
-                            <div class="contact-item-value"><a href="mailto:hansellrojasrotela44@gmail.com">hansellrojasrotela44@gmail.com</a></div>
-                        </div>
+                        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+                        <div class="contact-item-text"><div class="contact-item-label">Email</div><div class="contact-item-value"><a href="mailto:hansellrojasrotela44@gmail.com">hansellrojasrotela44@gmail.com</a></div></div>
                     </div>
-
                     <div class="contact-item">
-                        <div class="contact-icon">
-                            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 5.222 2.894 9.807 7.544 11.893l-1.082 3.954 4.045-1.06a11.86 11.86 0 005.39 1.295c6.554 0 11.89-5.335 11.893-11.892a11.82 11.82 0 00-3.48-8.413z"/></svg>
-                        </div>
-                        <div class="contact-item-text">
-                            <div class="contact-item-label">WhatsApp</div>
-                            <div class="contact-item-value"><a href="https://api.whatsapp.com/send/?phone=595985460475&text=Hola%20Hansell%2C%20vengo%20de%20tu%20página%20web&type=phone_number&app_absent=0" target="_blank" rel="noopener">+595 985 460 475</a></div>
-                        </div>
+                        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 5.222 2.894 9.807 7.544 11.893l-1.082 3.954 4.045-1.06a11.86 11.86 0 005.39 1.295c6.554 0 11.89-5.335 11.893-11.892a11.82 11.82 0 00-3.48-8.413z"/></svg></div>
+                        <div class="contact-item-text"><div class="contact-item-label">WhatsApp</div><div class="contact-item-value"><a href="https://api.whatsapp.com/send/?phone=595985460475&text=Hola%20Hansell%2C%20vengo%20de%20tu%20p%C3%A1gina%20web&type=phone_number&app_absent=0" target="_blank" rel="noopener">+595 985 460 475</a></div></div>
                     </div>
-
                     <div class="contact-item">
-                        <div class="contact-icon">
-                            <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                        </div>
-                        <div class="contact-item-text">
-                            <div class="contact-item-label">LinkedIn</div>
-                            <div class="contact-item-value"><a href="https://www.linkedin.com/in/hansellrojastraining" target="_blank" rel="noopener">linkedin.com/in/hansellrojastraining</a></div>
-                        </div>
+                        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></div>
+                        <div class="contact-item-text"><div class="contact-item-label">LinkedIn</div><div class="contact-item-value"><a href="https://www.linkedin.com/in/hansellrojastraining" target="_blank" rel="noopener">linkedin.com/in/hansellrojastraining</a></div></div>
                     </div>
-
                     <div class="contact-social">
                         <div class="contact-social-label">Seguime en redes</div>
                         <div class="social-row">
@@ -989,24 +615,11 @@
                         </div>
                     </div>
                 </div>
-
                 <form class="contact-form" id="contactForm">
-                    <div class="form-group">
-                        <label for="nombre">Nombre completo</label>
-                        <input type="text" id="nombre" required placeholder="Tu nombre">
-                    </div>
-                    <div class="form-group">
-                        <label for="empresa">Empresa / Organización</label>
-                        <input type="text" id="empresa" placeholder="Nombre de tu empresa">
-                    </div>
-                    <div class="form-group">
-                        <label for="interes">¿Qué te interesa?</label>
-                        <input type="text" id="interes" placeholder="Ej: Master en Ventas, Liderazgo, Conferencia...">
-                    </div>
-                    <div class="form-group">
-                        <label for="mensaje">Mensaje</label>
-                        <textarea id="mensaje" rows="4" placeholder="Contame sobre tu equipo o necesidad..."></textarea>
-                    </div>
+                    <div class="form-group"><label for="nombre">Nombre completo</label><input type="text" id="nombre" required placeholder="Tu nombre"></div>
+                    <div class="form-group"><label for="empresa">Empresa / Organización</label><input type="text" id="empresa" placeholder="Nombre de tu empresa"></div>
+                    <div class="form-group"><label for="interes">¿Qué te interesa?</label><input type="text" id="interes" placeholder="Ej: Master en Ventas, Liderazgo, Conferencia..."></div>
+                    <div class="form-group"><label for="mensaje">Mensaje</label><textarea id="mensaje" rows="4" placeholder="Contame sobre tu equipo o necesidad..."></textarea></div>
                     <button type="submit" class="btn btn-primary">Enviar por WhatsApp</button>
                 </form>
             </div>
@@ -1022,7 +635,7 @@
     </footer>
 
     <!-- Botón flotante WhatsApp -->
-    <a href="https://api.whatsapp.com/send/?phone=595985460475&text=Hola%20Hansell%2C%20vengo%20de%20tu%20página%20web&type=phone_number&app_absent=0" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <a href="https://api.whatsapp.com/send/?phone=595985460475&text=Hola%20Hansell%2C%20vengo%20de%20tu%20p%C3%A1gina%20web&type=phone_number&app_absent=0" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">
         <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 5.222 2.894 9.807 7.544 11.893l-1.082 3.954 4.045-1.06a11.86 11.86 0 005.39 1.295c6.554 0 11.89-5.335 11.893-11.892a11.82 11.82 0 00-3.48-8.413z"/></svg>
     </a>
 
